@@ -1,13 +1,14 @@
 'use strict';
 
 /* =========================================================
-   Mint — personal finance tracker
+   PocketWatch - personal finance tracker
    Plain JavaScript. No frameworks, no build step.
    All money amounts are stored as integer centavos (1 peso = 100).
    ========================================================= */
 
 /* ---------- Constants ---------- */
-const STORAGE_KEY = 'mint.finance.v1';
+const STORAGE_KEY = 'pocketwatch.finance.v1';
+const LEGACY_STORAGE_KEY = 'mint.finance.v1';
 const APP_VERSION = 1;
 const NOTES_MAX = 300;
 
@@ -18,8 +19,8 @@ const EXPENSE_CATEGORIES = [
   'Shopping', 'Health', 'Entertainment', 'Education', 'Personal Care', 'Other'
 ];
 const CHART_COLORS = [
-  '#5be3a8', '#4bb8ef', '#f5c453', '#ff8f6b', '#b79cff',
-  '#f27fb2', '#63d6c5', '#9ad65c', '#ff6b6b', '#8aa0b3', '#e0b06a'
+  '#218763', '#4ca887', '#79c2a5', '#176c4d', '#a3d2bb',
+  '#3f9274', '#bedfcd', '#5da98f', '#8dbda9', '#cbded3', '#d4b96f'
 ];
 
 /* ---------- State and UI ---------- */
@@ -62,8 +63,6 @@ const els = {
   budgetList: document.getElementById('budgetList'),
   budgetForm: document.getElementById('budgetForm'),
   budgetError: document.getElementById('budgetError'),
-  themeToggle: document.getElementById('themeToggle'),
-  themeSelect: document.getElementById('themeSelect'),
   importFile: document.getElementById('importFile'),
   toast: document.getElementById('toast'),
 
@@ -222,8 +221,7 @@ function defaultState() {
     ],
     transactions: [],
     budgets: {},
-    goals: [],
-    settings: { theme: 'dark' }
+    goals: []
   };
 }
 
@@ -232,7 +230,7 @@ function fail(message) { throw new Error(message); }
 /* Check and clean imported or stored data. Throws an Error with a reason. */
 function validateState(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
-    fail('The file is not a Mint data file.');
+    fail('The file is not a PocketWatch data file.');
   }
 
   /* Accounts */
@@ -354,20 +352,16 @@ function validateState(raw) {
     goals.push({ id, name: name.slice(0, 60), target: g.target, targetDate, contributions });
   });
 
-  /* Settings */
-  const rawSettings = raw.settings && typeof raw.settings === 'object' ? raw.settings : {};
-  const theme = rawSettings.theme === 'light' ? 'light' : 'dark';
-
-  return { version: APP_VERSION, accounts, transactions, budgets, goals, settings: { theme } };
+  return { version: APP_VERSION, accounts, transactions, budgets, goals };
 }
 
 function loadState() {
   try {
-    const text = localStorage.getItem(STORAGE_KEY);
+    const text = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!text) return defaultState();
     return validateState(JSON.parse(text));
   } catch (err) {
-    console.warn('Mint: stored data could not be read. Starting fresh.', err);
+    console.warn('PocketWatch: stored data could not be read. Starting fresh.', err);
     return defaultState();
   }
 }
@@ -377,7 +371,7 @@ function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     return true;
   } catch (err) {
-    console.error('Mint: could not save data.', err);
+    console.error('PocketWatch: could not save data.', err);
     showToast('Could not save data. Browser storage may be full or blocked.', 'error');
     return false;
   }
@@ -507,23 +501,8 @@ function handleBackdropClick(event) {
 }
 
 /* =========================================================
-   Theme and navigation
+   Navigation
    ========================================================= */
-
-function applyTheme() {
-  const theme = state.settings.theme === 'light' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', theme);
-  if (els.themeSelect) els.themeSelect.value = theme;
-  if (els.themeToggle) {
-    els.themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  }
-}
-
-function toggleTheme() {
-  state.settings.theme = state.settings.theme === 'light' ? 'dark' : 'light';
-  saveState();
-  applyTheme();
-}
 
 function setView(viewName) {
   const views = $$('.view');
@@ -545,7 +524,6 @@ function setView(viewName) {
    ========================================================= */
 
 function renderAll() {
-  applyTheme();
   renderDashboard();
   renderTransactions();
   renderAccounts();
@@ -556,7 +534,7 @@ function renderAll() {
 function renderDashboard() {
   const month = ui.dashMonth;
   els.dashMonth.value = month;
-  els.dashGreeting.textContent = `Overview for ${monthLabel(month)}.`;
+  els.dashGreeting.textContent = `Here is your ${monthLabel(month)} summary.`;
 
   const { income, expenses, net } = monthTotals(month);
 
@@ -571,7 +549,7 @@ function renderDashboard() {
 
   els.statNet.textContent = formatPHP(net);
   els.statNet.classList.toggle('negative', net < 0);
-  els.statNetSub.textContent = net < 0 ? 'Negative cash flow this month' : 'Positive cash flow this month';
+  els.statNetSub.textContent = net < 0 ? 'You spent more than you earned' : 'You earned more than you spent';
 
   renderSpendingChart(month);
   renderDashBudgets(month);
@@ -657,7 +635,7 @@ function renderDashBudgets(month) {
   if (entries.length === 0) {
     els.dashBudgets.innerHTML = emptyStateHTML(
       'No budgets for this month',
-      'Set a monthly limit for each expense category.',
+      'Set a monthly spending limit to track.',
       '<button type="button" class="btn btn-sm" data-view="budgets">Set budgets</button>'
     );
     return;
@@ -713,7 +691,7 @@ function renderRecentTransactions() {
   if (recent.length === 0) {
     els.recentTransactions.innerHTML = emptyStateHTML(
       'No transactions yet',
-      'Add your first income or expense to see it here.',
+        'Add your first money in or money out to see it here.',
       '<button type="button" class="btn btn-sm btn-primary" data-action="new-transaction">Add transaction</button>'
     );
     return;
@@ -833,7 +811,7 @@ function renderTransactions() {
   if (f.category !== 'all') list = list.filter(t => t.category === f.category);
   if (query) list = list.filter(t => matchesSearch(t, query));
 
-  els.txCount.textContent = `${plural(list.length, 'transaction')} shown`;
+  els.txCount.textContent = `${plural(list.length, 'record')} shown`;
 
   const hasFilters = Boolean(query) || f.month !== 'all' || f.type !== 'all' || f.category !== 'all';
 
@@ -841,17 +819,17 @@ function renderTransactions() {
     if (state.transactions.length === 0 && !hasFilters) {
       els.transactionsList.innerHTML = emptyStateHTML(
         'No transactions yet',
-        'Add your first income or expense. You can edit or delete it later.',
+        'Add your first transaction. You can edit it later.',
         '<button type="button" class="btn btn-sm btn-primary" data-action="new-transaction">Add transaction</button>'
       );
     } else if (hasFilters) {
       els.transactionsList.innerHTML = emptyStateHTML(
         'No transactions match these filters',
-        'Try a different month, type, category or search word.',
+        'Try a different filter or search word.',
         '<button type="button" class="btn btn-sm" data-action="clear-filters">Clear filters</button>'
       );
     } else {
-      els.transactionsList.innerHTML = emptyStateHTML('No transactions yet', 'Add a transaction to get started.');
+      els.transactionsList.innerHTML = emptyStateHTML('No transactions yet', 'Add one to get started.');
     }
     return;
   }
@@ -971,8 +949,8 @@ function renderGoals() {
     els.goalsGrid.innerHTML =
       '<div class="card" style="grid-column:1/-1">' +
       emptyStateHTML(
-        'No savings goals yet',
-        'Create a goal with a target amount and an optional target date.',
+      'No goals yet',
+      'Set a target and track your progress.',
         '<button type="button" class="btn btn-sm btn-primary" data-action="new-goal">New goal</button>'
       ) +
       '</div>';
@@ -1246,7 +1224,7 @@ function onTransferSubmit(event) {
   els.transferDialog.close();
   saveState();
   renderAll();
-  showToast(id ? 'Transfer updated.' : 'Transfer recorded. Totals are unchanged.');
+  showToast(id ? 'Transfer updated.' : 'Transfer recorded. Balances changed; totals did not.');
 }
 
 /* =========================================================
@@ -1439,7 +1417,7 @@ function onContributionSubmit(event) {
   els.contributionDialog.close();
   saveState();
   renderAll();
-  showToast('Contribution added. Account balances are unchanged.');
+  showToast('Contribution added. No balance change.');
 }
 
 /* =========================================================
@@ -1448,7 +1426,7 @@ function onContributionSubmit(event) {
 
 function exportBackup() {
   const payload = {
-    app: 'Mint',
+    app: 'PocketWatch',
     version: APP_VERSION,
     exportedAt: new Date().toISOString(),
     data: state
@@ -1459,14 +1437,14 @@ function exportBackup() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `mint-backup-${todayISO()}.json`;
+    link.download = `pocketwatch-backup-${todayISO()}.json`;
     document.body.appendChild(link);
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     showToast('Backup exported.');
   } catch (err) {
-    console.error('Mint: export failed.', err);
+    console.error('PocketWatch: export failed.', err);
     showToast('Could not export backup.', 'error');
   }
 }
@@ -1504,11 +1482,10 @@ async function onImportFile(event) {
     els.txSearch.value = '';
 
     saveState();
-    applyTheme();
     renderAll();
     showToast('Backup restored.');
   } catch (err) {
-    console.error('Mint: import failed.', err);
+    console.error('PocketWatch: import failed.', err);
     showToast('Import failed: ' + (err.message || 'invalid backup file'), 'error');
   } finally {
     event.target.value = '';
@@ -1517,7 +1494,7 @@ async function onImportFile(event) {
 
 async function resetData() {
   const ok = await confirmAction(
-    'Reset all data? This deletes all transactions, budgets and goals, and restores the default accounts.',
+    'Start fresh? This removes all records and restores the default accounts.',
     'Reset data'
   );
   if (!ok) return;
@@ -1529,7 +1506,6 @@ async function resetData() {
   els.txSearch.value = '';
 
   saveState();
-  applyTheme();
   renderAll();
   showToast('All data was reset.');
 }
@@ -1708,13 +1684,6 @@ function bindEvents() {
   document.addEventListener('click', onDocumentClick);
   $$('dialog').forEach(dialog => dialog.addEventListener('click', handleBackdropClick));
 
-  els.themeToggle.addEventListener('click', toggleTheme);
-  els.themeSelect.addEventListener('change', () => {
-    state.settings.theme = els.themeSelect.value === 'light' ? 'light' : 'dark';
-    saveState();
-    applyTheme();
-  });
-
   els.dashMonth.addEventListener('change', onDashMonthChange);
   els.budgetMonth.addEventListener('change', onBudgetMonthChange);
 
@@ -1755,7 +1724,6 @@ function bindEvents() {
 function init() {
   buildCategoryFilterOptions();
   bindEvents();
-  applyTheme();
   setView('dashboard');
   renderAll();
 }

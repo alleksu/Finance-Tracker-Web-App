@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark light">
-  <title>Mint — Personal finance tracker</title>
+  <meta name="color-scheme" content="light">
+  <title>PocketWatch — Your money, made simple</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -12,46 +12,45 @@
 
   <!-- Icon sprite. Reuse icons with <svg><use href="#icon-name"></use></svg>. -->
   <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
-    <symbol id="icon-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/>
-      <rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>
+    <symbol id="icon-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.2" y="3.2" width="7.2" height="7.2" rx="2.4"/><rect x="13.6" y="3.2" width="7.2" height="7.2" rx="2.4"/>
+      <rect x="3.2" y="13.6" width="7.2" height="7.2" rx="2.4"/><rect x="13.6" y="13.6" width="7.2" height="7.2" rx="2.4"/>
     </symbol>
-    <symbol id="icon-transactions" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M5 9h13"/><path d="M15 6l3 3-3 3"/><path d="M19 15H6"/><path d="M9 12l-3 3 3 3"/>
+    <symbol id="icon-transactions" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 8.5h13"/><path d="m14.5 5.5 3 3-3 3"/><path d="M19.5 15.5h-13"/><path d="m9.5 12.5-3 3 3 3"/>
     </symbol>
-    <symbol id="icon-account" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 15h2"/>
+    <symbol id="icon-account" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5.5" width="18" height="13.5" rx="4"/><path d="M3.5 10h17"/><path d="M16 15h2"/>
     </symbol>
-    <symbol id="icon-budget" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 3a9 9 0 1 0 9 9h-9V3Z"/><path d="M15 3.6A9 9 0 0 1 20.4 9H15V3.6Z"/>
+    <symbol id="icon-budget" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.3a8.7 8.7 0 1 0 8.7 8.7h-8.7V3.3Z"/><path d="M15 3.9A8.7 8.7 0 0 1 20.1 9H15V3.9Z"/>
     </symbol>
-    <symbol id="icon-goal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+    <symbol id="icon-goal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>
     </symbol>
-    <symbol id="icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 6h9M18 6h2M4 12h2M11 12h9M4 18h7M16 18h4"/>
-      <circle cx="15.5" cy="6" r="2.2"/><circle cx="8.5" cy="12" r="2.2"/><circle cx="13.5" cy="18" r="2.2"/>
+    <symbol id="icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h7M17.5 6H20M4 12h2M12 12h8M4 18h8M18 18h2"/>
+      <circle cx="14.2" cy="6" r="2.4"/><circle cx="9" cy="12" r="2.4"/><circle cx="15" cy="18" r="2.4"/>
     </symbol>
-    <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+    <symbol id="icon-logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="24" cy="27" r="13"/>
+      <circle cx="24" cy="7" r="4"/>
+      <path d="M24 11v5M20 16h8M24 20v7l5 3"/>
     </symbol>
-    <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>
+    <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M12 5.5v13M5.5 12h13"/>
     </symbol>
-    <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <path d="M12 5v14M5 12h14"/>
+    <symbol id="icon-transfer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 9h14l-3.5-3.5"/><path d="M19.5 15h-14l3.5 3.5"/>
     </symbol>
-    <symbol id="icon-transfer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M5 9h14l-3.5-3.5"/><path d="M19 15H5l3.5 3.5"/>
+    <symbol id="icon-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 19.5h4L19 9l-4-4L4.5 15.5v4Z"/><path d="m13.5 6.5 4 4"/>
     </symbol>
-    <symbol id="icon-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/>
+    <symbol id="icon-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 7h15M9.5 7V4.8h5V7M6.8 7l1 12.2h8.4l1-12.2M10 11v5M14 11v5"/>
     </symbol>
-    <symbol id="icon-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/>
-    </symbol>
-    <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <path d="M6 6l12 12M18 6L6 18"/>
+    <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/>
     </symbol>
   </svg>
 
@@ -59,10 +58,10 @@
     <!-- Sidebar (desktop) -->
     <aside class="sidebar" aria-label="Main navigation">
       <div class="brand">
-        <span class="logo-mark" aria-hidden="true">M</span>
+        <span class="logo-mark" aria-hidden="true"><svg class="logo-icon" aria-hidden="true"><use href="#icon-logo"/></svg></span>
         <div>
-          <div class="brand-name">Mint</div>
-          <div class="brand-sub">Personal finance</div>
+          <div class="brand-name">PocketWatch</div>
+          <div class="brand-sub">Money, made simple</div>
         </div>
       </div>
       <nav class="nav-list">
@@ -79,14 +78,14 @@
           <svg class="icon" aria-hidden="true"><use href="#icon-budget"/></svg><span>Budgets</span>
         </button>
         <button type="button" class="nav-btn" data-view="goals">
-          <svg class="icon" aria-hidden="true"><use href="#icon-goal"/></svg><span>Savings goals</span>
+          <svg class="icon" aria-hidden="true"><use href="#icon-goal"/></svg><span>Goals</span>
         </button>
         <button type="button" class="nav-btn" data-view="settings">
           <svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg><span>Settings</span>
         </button>
       </nav>
       <div class="sidebar-foot">
-        <p>Your data stays in this browser. No accounts and no bank logins.</p>
+        <p>Your records stay on this device. No sign-up. No bank login.</p>
       </div>
     </aside>
 
@@ -94,14 +93,10 @@
     <div class="main-wrap">
       <header class="topbar">
         <div class="topbar-brand">
-          <span class="logo-mark" aria-hidden="true">M</span>
-          <span class="brand-name">Mint</span>
-          <span class="topbar-tag">Personal finance tracker</span>
+          <span class="logo-mark" aria-hidden="true"><svg class="logo-icon" aria-hidden="true"><use href="#icon-logo"/></svg></span>
+          <span class="brand-name">PocketWatch</span>
+          <span class="topbar-tag">Money, made simple</span>
         </div>
-        <button type="button" class="btn-icon theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
-          <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"/></svg>
-          <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"/></svg>
-        </button>
       </header>
 
       <main class="content">
@@ -111,7 +106,7 @@
           <div class="page-head">
             <div>
               <h1>Dashboard</h1>
-              <p class="page-sub" id="dashGreeting">Your money at a glance.</p>
+              <p class="page-sub" id="dashGreeting">Here is your money at a glance.</p>
             </div>
             <div class="actions">
               <input type="month" id="dashMonth" class="input month-input" aria-label="Month for dashboard summary">
@@ -135,7 +130,7 @@
             </div>
             <div class="card stat-card">
               <div class="stat-top">
-                <span class="stat-label">Monthly income</span>
+                <span class="stat-label">Money in</span>
                 <span class="stat-icon income"><svg class="icon" aria-hidden="true"><use href="#icon-transactions"/></svg></span>
               </div>
               <div class="stat-value income" id="statIncome">₱0.00</div>
@@ -143,7 +138,7 @@
             </div>
             <div class="card stat-card">
               <div class="stat-top">
-                <span class="stat-label">Monthly expenses</span>
+                <span class="stat-label">Money out</span>
                 <span class="stat-icon expense"><svg class="icon" aria-hidden="true"><use href="#icon-budget"/></svg></span>
               </div>
               <div class="stat-value" id="statExpenses">₱0.00</div>
@@ -151,18 +146,18 @@
             </div>
             <div class="card stat-card">
               <div class="stat-top">
-                <span class="stat-label">Net cash flow</span>
+                <span class="stat-label">Left over</span>
                 <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#icon-goal"/></svg></span>
               </div>
               <div class="stat-value" id="statNet">₱0.00</div>
-              <div class="stat-sub" id="statNetSub">Income minus expenses</div>
+              <div class="stat-sub" id="statNetSub">Money in minus money out</div>
             </div>
           </div>
 
           <div class="dash-grid">
             <div class="card">
               <div class="card-head">
-                <h2 class="card-title">Spending by category</h2>
+                  <h2 class="card-title">Where your money went</h2>
               </div>
               <div class="chart-wrap">
                 <div id="spendingChart"></div>
@@ -172,7 +167,7 @@
 
             <div class="card">
               <div class="card-head">
-                <h2 class="card-title">Budget progress</h2>
+                  <h2 class="card-title">Budget check</h2>
                 <button type="button" class="btn btn-sm btn-ghost" data-view="budgets">Manage</button>
               </div>
               <div id="dashBudgets"></div>
@@ -201,7 +196,7 @@
           <div class="page-head">
             <div>
               <h1>Transactions</h1>
-              <p class="page-sub">Record income and expenses. Transfers move money between accounts.</p>
+              <p class="page-sub">Record money in, money out, and transfers between accounts.</p>
             </div>
             <div class="actions">
               <button type="button" class="btn" data-action="new-transfer">
@@ -215,7 +210,7 @@
 
           <div class="card">
             <div class="toolbar">
-              <input type="search" id="txSearch" class="input" placeholder="Search category, notes, account…" aria-label="Search transactions">
+              <input type="search" id="txSearch" class="input" placeholder="Search by category, note, or account" aria-label="Search transactions">
               <select id="txMonthFilter" class="input" aria-label="Filter by month"></select>
               <select id="txTypeFilter" class="input" aria-label="Filter by type">
                 <option value="all">All types</option>
@@ -236,7 +231,7 @@
           <div class="page-head">
             <div>
               <h1>Accounts</h1>
-              <p class="page-sub">Manually tracked balances for cash, bank, GCash and Maya.</p>
+              <p class="page-sub">Keep track of cash, bank, GCash and Maya balances.</p>
             </div>
             <div class="actions">
               <button type="button" class="btn" data-action="new-transfer">
@@ -255,7 +250,7 @@
           <div class="page-head">
             <div>
               <h1>Budgets</h1>
-              <p class="page-sub">Set a monthly limit for each expense category. Remaining = budget minus spending.</p>
+              <p class="page-sub">Choose a monthly spending limit. See how much is left at a glance.</p>
             </div>
             <div class="actions">
               <input type="month" id="budgetMonth" class="input month-input" aria-label="Budget month">
@@ -277,8 +272,8 @@
         <section class="view" id="view-goals" hidden>
           <div class="page-head">
             <div>
-              <h1>Savings goals</h1>
-              <p class="page-sub">Track targets and fund them with money you already have. Contributions do not change account balances or monthly totals.</p>
+              <h1>Goals</h1>
+              <p class="page-sub">Set a target and mark money you have set aside. Balances stay the same.</p>
             </div>
             <div class="actions">
               <button type="button" class="btn btn-primary" data-action="new-goal">
@@ -294,46 +289,34 @@
           <div class="page-head">
             <div>
               <h1>Settings &amp; data</h1>
-              <p class="page-sub">Theme, backups and privacy.</p>
+              <p class="page-sub">Backups and your privacy.</p>
             </div>
           </div>
           <div class="settings-grid">
             <div class="card">
-              <h2 class="card-title">Appearance</h2>
-              <p class="hint">Choose the dark charcoal theme or the light theme.</p>
-              <label class="field" for="themeSelect">
-                <span>Theme</span>
-                <select id="themeSelect" class="input">
-                  <option value="dark">Dark (charcoal and mint)</option>
-                  <option value="light">Light</option>
-                </select>
-              </label>
-            </div>
-
-            <div class="card">
               <h2 class="card-title">Backup &amp; restore</h2>
-              <p class="hint">Export all records as a JSON file. Import replaces your current data only after you confirm. Imported files are checked before use.</p>
+              <p class="hint">Save a copy of your records. Restore only after you confirm. Files are checked first.</p>
               <div class="card-actions">
                 <button type="button" class="btn btn-primary" data-action="export">Export backup</button>
                 <button type="button" class="btn" data-action="import">Import backup</button>
               </div>
               <input type="file" id="importFile" accept=".json,application/json" class="visually-hidden" tabindex="-1" aria-hidden="true">
-              <p class="hint spaced">Backups are plain JSON files. Keep them somewhere safe.</p>
+              <p class="hint spaced">Keep your backup file somewhere safe.</p>
             </div>
 
             <div class="card privacy-card">
               <h2 class="card-title">Privacy &amp; storage</h2>
               <ul class="info-list">
-                <li>Transactions, accounts, budgets, goals and settings are saved in this browser's LocalStorage on this device.</li>
-                <li>Browser storage is not encrypted. Anyone who can use this browser or device may see your records.</li>
-                <li>Cleared browser data, private mode or a different browser will not show your records. Export a backup regularly.</li>
-                <li>Mint never asks for bank logins, card numbers or other credentials. Do not type them into notes.</li>
+                <li>Your records are saved in this browser on this device.</li>
+                <li>They are not encrypted. Anyone using this device can see them.</li>
+                <li>Clearing browser data or changing browsers removes access. Back up often.</li>
+                <li>Never enter bank logins or card numbers in notes.</li>
               </ul>
             </div>
 
             <div class="card">
               <h2 class="card-title">Reset</h2>
-              <p class="hint">Remove all transactions, budgets and goals, and restore the four default accounts with zero balances.</p>
+              <p class="hint">Start fresh. This removes all records and restores the default accounts.</p>
               <div class="card-actions">
                 <button type="button" class="btn btn-danger" data-action="reset">Reset all data</button>
               </div>
@@ -425,7 +408,7 @@
           <svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg>
         </button>
       </div>
-      <p class="hint">Transfers move money between your accounts. They are not counted as income or expenses.</p>
+      <p class="hint">Moving money between your own accounts. Not counted as income or spending.</p>
       <input type="hidden" id="trId">
       <div class="form-row">
         <label class="field" for="trFrom">
@@ -488,7 +471,7 @@
           <input type="text" id="accOpening" class="input" inputmode="decimal" placeholder="0.00" autocomplete="off" required>
         </label>
       </div>
-      <p class="hint">Account balance = opening balance + income − expenses + incoming transfers − outgoing transfers.</p>
+      <p class="hint">Balance starts with your opening amount, then changes with transactions and transfers.</p>
       <p class="form-error" id="accError" role="alert"></p>
       <div class="modal-actions">
         <button type="button" class="btn btn-ghost" data-close>Cancel</button>
@@ -537,7 +520,7 @@
           <svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg>
         </button>
       </div>
-      <p class="hint">Goal: <strong id="contribGoalName"></strong>. This records an allocation of money you already have. It does not add income or change account balances.</p>
+      <p class="hint">Goal: <strong id="contribGoalName"></strong>. Mark money you have already set aside. Balances will not change.</p>
       <input type="hidden" id="contribGoalId">
       <div class="form-row">
         <label class="field" for="contribAmount">
@@ -561,7 +544,7 @@
   <dialog class="modal modal-small" id="confirmDialog" aria-labelledby="confirmTitle">
     <div class="modal-body">
       <div class="modal-head">
-        <h2 id="confirmTitle">Please confirm</h2>
+        <h2 id="confirmTitle">Are you sure?</h2>
         <button type="button" class="btn-icon" data-close aria-label="Close dialog">
           <svg class="icon" aria-hidden="true"><use href="#icon-x"/></svg>
         </button>
